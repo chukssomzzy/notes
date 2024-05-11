@@ -1,0 +1,16 @@
+{
+	"nodes":[
+		{"id":"304dcc240a170fd7","x":-320,"y":-169,"width":1000,"height":836,"type":"group","label":"Harvard Architecture Memory "},
+		{"id":"ae4d2b18ff1706fe","type":"text","text":"## Program ","x":-100,"y":-149,"width":258,"height":89},
+		{"id":"b2cbb6f0cfa5bff1","type":"text","text":"## Data","x":220,"y":-149,"width":230,"height":89},
+		{"id":"d198843bb425c49f","type":"text","text":"## CPU ","x":33,"y":240,"width":250,"height":60},
+		{"id":"1f9857f9f6d6733b","x":-20,"y":560,"width":356,"height":107,"type":"text","text":"## I/O \n## Devices"}
+	],
+	"edges":[
+		{"id":"8540a94ef4fe2060","fromNode":"ae4d2b18ff1706fe","fromSide":"bottom","toNode":"d198843bb425c49f","toSide":"top"},
+		{"id":"5c7b6ccc5e22ba3c","fromNode":"b2cbb6f0cfa5bff1","fromSide":"bottom","toNode":"d198843bb425c49f","toSide":"top","fromEnd":"arrow"},
+		{"id":"fb0c91b2bc9471f3","fromNode":"d198843bb425c49f","fromSide":"right","toNode":"b2cbb6f0cfa5bff1","toSide":"right","label":"Variable Address"},
+		{"id":"c73043d8f00ebbe7","fromNode":"d198843bb425c49f","fromSide":"left","toNode":"ae4d2b18ff1706fe","toSide":"left","label":"Instruction Address"},
+		{"id":"fee255def4016edc","fromNode":"d198843bb425c49f","fromSide":"bottom","toNode":"1f9857f9f6d6733b","toSide":"top","fromEnd":"arrow"}
+	]
+}

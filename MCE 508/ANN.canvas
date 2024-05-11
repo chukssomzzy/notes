@@ -1,0 +1,19 @@
+{
+	"nodes":[
+		{"id":"b76092fcb02a5684","type":"text","text":"# Artificial Neural Network","x":-120,"y":-80,"width":269,"height":118},
+		{"id":"d28fcaffe31f4e4d","type":"text","text":"# AI","x":680,"y":-80,"width":250,"height":118},
+		{"id":"623e5414ae430a04","type":"text","text":"Finding patterns in huge data using neural networks. ","x":760,"y":256,"width":218,"height":144},
+		{"id":"add7d223f24f0114","type":"text","text":"Artificial Neural Network is the network of neurons that interact with each other using weighted connection similar to biological neuron. \n\n> Input to artificial Neural Network are multiplied by corresponding weight, all the weighted input are segregated and subjected to Non linear filtering to determine the state or active level of the neurons","x":-320,"y":120,"width":400,"height":320},
+		{"id":"48f206462e17cc05","type":"text","text":"# Machine Learning","x":240,"y":293,"width":273,"height":104},
+		{"id":"e93e49e9433ed227","type":"text","text":"# Deep Learning ","x":252,"y":-80,"width":250,"height":118},
+		{"id":"812a282f6e24946a","x":1160,"y":38,"width":321,"height":123,"type":"text","text":"Any Technique that enables the computer to mimic human behaviour"}
+	],
+	"edges":[
+		{"id":"1f1600af536b4153","fromNode":"b76092fcb02a5684","fromSide":"right","toNode":"e93e49e9433ed227","toSide":"left"},
+		{"id":"87913d926db8aff5","fromNode":"e93e49e9433ed227","fromSide":"right","toNode":"d28fcaffe31f4e4d","toSide":"left"},
+		{"id":"40347192ffa9f68f","fromNode":"add7d223f24f0114","fromSide":"top","toNode":"b76092fcb02a5684","toSide":"bottom"},
+		{"id":"5e3b3ed2bc3e6437","fromNode":"e93e49e9433ed227","fromSide":"bottom","toNode":"48f206462e17cc05","toSide":"top","label":"Subset "},
+		{"id":"f2a2477ce9109893","fromNode":"623e5414ae430a04","fromSide":"top","toNode":"e93e49e9433ed227","toSide":"bottom"},
+		{"id":"b7ab2d6848b0fde5","fromNode":"d28fcaffe31f4e4d","fromSide":"right","toNode":"812a282f6e24946a","toSide":"top"}
+	]
+}

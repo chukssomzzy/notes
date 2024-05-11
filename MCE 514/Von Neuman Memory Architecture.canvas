@@ -1,0 +1,12 @@
+{
+	"nodes":[
+		{"id":"fc8af03493b5025a","type":"group","x":-280,"y":-300,"width":280,"height":640,"label":"Von Neuman Memory"},
+		{"id":"ab228c194f0d3970","type":"text","text":"# Memory \n\n** Program + Code**\n","x":-240,"y":-280,"width":200,"height":120},
+		{"id":"9a09f6428b2c20d2","type":"text","text":"# CPU","x":-213,"y":40,"width":147,"height":67},
+		{"id":"91a37c8e627ca120","type":"text","text":"# I / O \n## Devices","x":-260,"y":200,"width":240,"height":120}
+	],
+	"edges":[
+		{"id":"cca270446df54504","fromNode":"ab228c194f0d3970","fromSide":"bottom","toNode":"9a09f6428b2c20d2","toSide":"top","fromEnd":"arrow","label":"Data Bus"},
+		{"id":"f154ed715e1034b6","fromNode":"9a09f6428b2c20d2","fromSide":"bottom","toNode":"91a37c8e627ca120","toSide":"top","fromEnd":"arrow","label":"Data s"}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"nodes":[
+		{"id":"f6feefb987d8b685","x":80,"y":160,"width":360,"height":100,"type":"text","text":"## CAD Product Model"},
+		{"id":"efcc8ca8147003d2","x":-600,"y":140,"width":460,"height":141,"type":"text","text":"## Knowledge Based Engineering (KBE)"},
+		{"id":"91adf2aa36ab0b83","x":-168,"y":-143,"width":388,"height":50,"type":"text","text":"## Performance Evaluation "},
+		{"id":"de70659264a9cf1d","x":494,"y":-116,"width":326,"height":76,"type":"text","text":"## Reliability Evaluation "},
+		{"id":"203e386a02c66fa2","x":80,"y":480,"width":431,"height":70,"type":"text","text":"## Manufacturing and cost analysis"},
+		{"id":"a67aeb9b8319b5fb","x":668,"y":204,"width":332,"height":56,"type":"text","text":"### physical Prototyping "},
+		{"id":"f2ca1d37c5739411","x":1297,"y":248,"width":250,"height":60,"type":"text","text":"### Hardware test"},
+		{"id":"d96d10cc55f5c9e0","x":1779,"y":315,"width":301,"height":50,"type":"text","text":"### productive inspection "}
+	],
+	"edges":[
+		{"id":"de2543c8e6a3d762","fromNode":"efcc8ca8147003d2","fromSide":"right","toNode":"f6feefb987d8b685","toSide":"top"},
+		{"id":"93e61c5e4565fd9f","fromNode":"91adf2aa36ab0b83","fromSide":"bottom","toNode":"f6feefb987d8b685","toSide":"top","fromEnd":"arrow"},
+		{"id":"3a92e1d4e97c5caf","fromNode":"de70659264a9cf1d","fromSide":"bottom","toNode":"f6feefb987d8b685","toSide":"top","fromEnd":"arrow"},
+		{"id":"191e26fdda5387be","fromNode":"f6feefb987d8b685","fromSide":"bottom","toNode":"203e386a02c66fa2","toSide":"top"}
+	]
+}
