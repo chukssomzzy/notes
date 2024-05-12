@@ -101,8 +101,41 @@ When a program is executed the kernel loads the program into virtual memory, set
 3. Heap: An area in memory from which a process can dynamically allocate extra memory. 
 4. Stack: A region of memory that grows and shrink as functions are called and returned, are used to allocate memory for local variables. 
 
-## Process Creation and Program Execution 
-A process creates a copy of itself with the `fork()` system call. The process that calls fork is the parent process while the new process created is the child process. The new process created has the parent text, data, heap and stack into a new virtual memory for the child process at the time of `fork()` system call and the n
+## Process Creation and Program Execution
+
+A process creates a copy of itself with the `fork()` system call. The process that calls fork is the parent process while the new process created is the child process. The new process created has the parent text, data, heap and stack into a new virtual memory for the child process at the time of `fork()` system call and modification to the new virtual memory is independent of the parent. 
+
+In other for another program be started by a process, the process has to create a child process by a system call then exec the program, which replaces the text, data, heap and stack of the process in execution.
+
+## Process ID and Parent Process ID 
+Every process has a unique integer process id `PID` and a parent process id `PPID` that identifies the process that requested the kernel to create the process. 
+
+## Process Termination and Termination Status 
+A process can terminate in two ways: 
+1. By call the `_exit()` system call to request it termination and the integer passed determines it termination status. This means the process defined it termination status zero (succeeded ) and nonzero (failed). 
+2. This happens when a process is terminated by a signal and the termination status depends on the type of signal that terminated the process 
+## Process User and Group ID 
+Each process has a number of associates group IDs and user IDs example includes: 
+1. _Real User ID and Real Group ID_: This credential is inherited from the parent process of the process a login shell inherit them from the system password file. 
+2. _Effective User ID and Effective Group ID_: This credential is effectively the same with the above but it used in determining the permissions of process when accessing protected system resources such as files and interprocess communication objects. Changing of the cred allows the process assume privilege of another user or group. 
+3. Supplementary Group ID: this credential identifies additional groups a process belong and it used for permission like the above, also inherited from parent process why the login inherit them from the system group file. 
+## Privilege Process 
+A privileged process is one that has an effective user ID of 0 (superuser) hence bypass or restrictions put by the kernel while a non privilege is one run with a non zero effective user ID and must abide by kernel rules. 
+> A process can be privileged by been executed by a privileged user or by set-user-ID mechanism if the program file user ID is 0 (superuser).
+
+## Capabilities 
+Capability are operations performed by a privileged user where each operation is a capability and can be granted to a non privileged user or process. This allows a specific user access to some capability but not all. 
+> Capability names start with `CAP_` example would be `CAP_KILL`
+
+## INIT Process 
+The init process is created by the kernel on system start and is usually located in `/sbin/init` . The init process is the parent of all process hence all process are forked by init or descendants of init, hence reaps ownership of a child process with no dead parent. 
+
+> The init process cannot be killed not even by the superuser. 
+
+
+
+
+
 
 
 
