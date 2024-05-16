@@ -124,18 +124,44 @@ A privileged process is one that has an effective user ID of 0 (superuser) hence
 > A process can be privileged by been executed by a privileged user or by set-user-ID mechanism if the program file user ID is 0 (superuser).
 
 ## Capabilities 
-Capability are operations performed by a privileged user where each operation is a capability and can be granted to a non privileged user or process. This allows a specific user access to some capability but not all. 
+#Capability are operations performed by a privileged user where each operation is a capability and can be granted to a non privileged user or process. This allows a specific user access to some capability but not all. 
 > Capability names start with `CAP_` example would be `CAP_KILL`
 
-## INIT Process 
+## #INIT Process 
 The init process is created by the kernel on system start and is usually located in `/sbin/init` . The init process is the parent of all process hence all process are forked by init or descendants of init, hence reaps ownership of a child process with no dead parent. 
 
 > The init process cannot be killed not even by the superuser. 
 
+## #Daemon Process 
+This is a special purpose process that is created and managed by the system like any other process but differ by the following: 
+1. It long lived and user started at boot time and stop at shut down. 
+2. It runs in the background, hence has no controlling terminal from which it can read and write inputs. 
 
+## Environment List
+This is a set of environmental variables maintained by a process in the user space memory. When ever a child process is `fork()` it inherits a copy of the parent environmental variable and when a new program is exec the environmental variable isn't changed unless a new set of environment list is specified.
+## Resource Limit 
+Every process consumes system resources like open files, memory, CPU time, Interprocess Communication Object etc. A process can increase and decrease it soft limit but can only reduce it hard limit else it have  CAP_SYS_RESOURCE capability.  
 
+## Memory Mappings 
+`mmap()`system call tell the kernel to create a new mapping in the calling process virtual address space. A mapping may either be a file mapping which allows the content of a file be mapped to a region of memory in the process and can be accessed by bytes operations, another is anonymous mapping which does not have corresponding file but the bit in the mapping are cleared. 
+Memory mapping are used in initialization of a process text segment, allocation of a new zero filled memory, file I/O and interprocess communication.
 
+## Static and Shared Library 
 
+An object library contains compiled object code of logically related set of functions that are used by application program. Placing of functions in reusable of library to easy Creation and maintainable of the function.
+### Static & Shared Library
 
+1. _Static Library_: A static library is a structured bundle of compiled object module. A program that uses a static library module must provide the library during linking of the program into executable. Some problems encountered with static library includes duplication of module in different process, update of module in static file require relinking of depending program. 
+2. _Share Library_: Shared Library solves the problem of static library by ensuring that only a single copy of the object library exist in memory. When shared Library is used the record of the shared Library is placed into the executable which would be resolved at run time, This also solve the problem of static library that requires relinking.
+## Interprocess Communication and Synchronization 
 
+Operating system includes multiple processes that must cooperate to achieve a task. In other for this process to cooperate they need to communicate and synchronize with each other. Linux provides mechanism for process to communicate and synchronize with each other 
+1. Signals (Synchronization and communication)
+2. Pipes (communication)
+3. Sockets (Communication)
+4. File Locking (Synchronize communication)
+5. Message Queues (Communication)
+6. Semaphore (Synchronization)
+7. Shared Memory (Communication)
 
+## Signal 
